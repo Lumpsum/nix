@@ -62,5 +62,6 @@
         "vial"
         "tailscale"
         "zen"
+        "docker-desktop"
     ];
 }
