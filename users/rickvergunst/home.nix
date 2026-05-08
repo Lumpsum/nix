@@ -83,6 +83,9 @@ in
     pkgs.age
     pkgs.sops
     pkgs.claude-code
+    pkgs.spotify-player
+    pkgs.discordo
+
     nvim
   ];
 
