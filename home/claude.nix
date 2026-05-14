@@ -1,4 +1,4 @@
-{ lib, config, ... }:
+{ lib, config, pkgs, ... }:
 
 {
   options = {
@@ -6,6 +6,7 @@
   };
 
   config = lib.mkIf config.claude.enable {
+    home.packages = [ pkgs.claude-code ];
     home.file.".claude" = {
         source = ./claude;
         recursive = true;

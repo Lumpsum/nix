@@ -8,12 +8,18 @@
 {
   options = {
     zshrc.enable = lib.mkEnableOption "enable zshrc";
-    zshrc.geminiApiKey = lib.mkEnableOption "export GEMINI_API_KEY from sops" // { default = true; };
+    zshrc.geminiApiKey = lib.mkEnableOption "export GEMINI_API_KEY from sops" // {
+      default = true;
+    };
     zshrc.openaiApiKey = lib.mkEnableOption "export OPENAI_API_KEY from sops";
-    zshrc.claudeCodeToken = lib.mkEnableOption "export CLAUDE_CODE_OAUTH_TOKEN from sops" // { default = true; };
+    zshrc.claudeCodeToken = lib.mkEnableOption "export CLAUDE_CODE_OAUTH_TOKEN from sops" // {
+      default = true;
+    };
   };
 
   config = lib.mkIf config.zshrc.enable {
+    home.packages = with pkgs; [ fzf zoxide eza direnv fd ];
+
     programs.zsh = {
       enable = true;
       enableCompletion = true;

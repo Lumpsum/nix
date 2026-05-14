@@ -41,7 +41,6 @@
       pkgs.discord
       pkgs.spotify
       pkgs.protonup-ng
-      # pkgs.steam
       pkgs.cue
       pkgs.fzf
       pkgs.lazygit
@@ -59,6 +58,10 @@
       pkgs.ghostty
       pkgs.age
       pkgs.sops
+      pkgs.signal-desktop
+      pkgs.spotify-player
+      pkgs.discordo
+    pkgs.claude-code
       # Custom packages
       nvim-nix.packages."x86_64-linux".default
       inputs.zen-browser.packages."x86_64-linux".default
