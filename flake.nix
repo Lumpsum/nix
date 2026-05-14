@@ -45,7 +45,6 @@
           nixpkgs.lib.nixosSystem {
             modules = [
               ./hosts/home/configuration.nix
-              inputs.stylix.nixosModules.stylix
 
               home-manager.nixosModules.home-manager
               {
