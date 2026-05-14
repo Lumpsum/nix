@@ -94,9 +94,11 @@
 
     programs.git = {
       enable = true;
-      userEmail = "vergunstje@hotmail.com";
-      userName = "Lumpsum";
-      extraConfig = {
+      settings = {
+        user = {
+          email = "vergunstje@hotmail.com";
+          name = "Lumpsum";
+        };
         pull.rebase = true;
         init.defaultBranch = "main";
       };
@@ -105,8 +107,6 @@
     zshrc = {
       enable = true;
       openaiApiKey = extra.openaiApiKey or false;
-      geminiApiKey = false;
-      claudeCodeToken = false;
     };
 
     k9s.enable = true;

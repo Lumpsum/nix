@@ -134,6 +134,14 @@
     gamemode.enable = true;
   };
 
+  programs.zsh.enable = true;
+
+  # Make Zsh available in /etc/shells so it's recognized as a valid login shell
+  environment.shells = with pkgs; [ zsh ];
+
+  # Set Zsh as the default shell for all users
+  users.defaultUserShell = pkgs.zsh;
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   # environment.systemPackages = with pkgs; [
