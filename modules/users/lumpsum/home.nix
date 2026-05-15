@@ -49,6 +49,7 @@
           pkgs.signal-desktop
           pkgs.spotify-player
           pkgs.discordo
+          pkgs.ghostty
           # Custom packages
           inputs.nvim-nix.packages."x86_64-linux".default
           inputs.zen-browser.packages."x86_64-linux".default

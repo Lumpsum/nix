@@ -1,4 +1,9 @@
-{ lib, config, pkgs, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 
 {
   options = {
@@ -6,10 +11,15 @@
   };
 
   config = lib.mkIf config.claude.enable {
+    nixpkgs.config.allowUnfreePredicate =
+      pkg:
+      builtins.elem (lib.getName pkg) [
+        "claude-code"
+      ];
     home.packages = [ pkgs.claude-code ];
     home.file.".claude" = {
-        source = ./claude;
-        recursive = true;
+      source = ./claude;
+      recursive = true;
     };
   };
 }

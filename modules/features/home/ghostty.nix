@@ -24,7 +24,7 @@
 
       config = lib.mkIf config.ghostty.enable {
         home = {
-          packages = [ pkgs.ghostty ];
+          packages = lib.optionals (!pkgs.stdenv.isDarwin) [ pkgs.ghostty ];
 
           file."${config.xdg.configHome}/ghostty/themes" = {
             source = ./ghostty/themes;
